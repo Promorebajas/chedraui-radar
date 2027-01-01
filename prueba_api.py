@@ -4,7 +4,7 @@ import urllib.request
 
 URL = (
     "https://www.chedraui.com.mx/api/catalog_system/pub/"
-    "products/search?ft=mochila&_from=0&_to=49"
+    "products/search?_from=0&_to=49"
 )
 
 def main():
