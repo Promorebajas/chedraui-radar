@@ -1,4 +1,3 @@
-
 import json
 import time
 import urllib.request
@@ -85,8 +84,8 @@ def consultar_catalogo():
                     ofertas[clave] = {
                         "producto": product.get("productName"),
                         "ean": item.get("ean"),
-                        "precio": price,
-                        "anterior": list_price,
+                        "precio_en_linea": price,
+                        "precio_anterior": list_price,
                         "descuento": discount,
                         "vendedor": seller.get("sellerName"),
                         "url": product.get("link")
@@ -120,11 +119,10 @@ def main():
         print("\n------------------------------")
         print("PRODUCTO:", oferta["producto"])
         print("UPC/EAN:", oferta["ean"])
-        print(f"PRECIO ACTUAL: ${oferta['precio']:.2f}")
-        print(f"PRECIO ANTERIOR: ${oferta['anterior']:.2f}")
+        print(f"PRECIO EN LÍNEA: ${oferta['precio_en_linea']:.2f}")
+        print(f"PRECIO ANTERIOR: ${oferta['precio_anterior']:.2f}")
         print(f"DESCUENTO: {oferta['descuento']:.1f}%")
         print("VENDEDOR:", oferta["vendedor"])
-        print("ENLACE:", oferta["url"])
 
     print("\n========== RESUMEN ==========")
     print("PRODUCTOS ÚNICOS:", len(productos))
