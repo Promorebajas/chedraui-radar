@@ -7,6 +7,7 @@ URL = (
     "products/search?_from=0&_to=49"
 )
 
+
 def main():
     print("Conectando con Chedraui...")
 
@@ -21,29 +22,50 @@ def main():
     with urllib.request.urlopen(request, timeout=30) as response:
         products = json.loads(response.read().decode("utf-8"))
 
-    print(f"\nProductos encontrados: {len(products)}")
+    print(f"Productos revisados: {len(products)}")
+
+    offers_found = 0
 
     for product in products:
-        print("\n------------------------------")
-        print("PRODUCTO:", product.get("productName"))
-
         for item in product.get("items", []):
-            print("UPC/EAN:", item.get("ean", "No disponible"))
+
+            ean = item.get("ean", "No disponible")
 
             for seller in item.get("sellers", []):
                 offer = seller.get("commertialOffer", {})
 
                 price = offer.get("Price", 0)
                 list_price = offer.get("ListPrice", 0)
-                quantity = offer.get("AvailableQuantity", 0)
 
-                print("Vendedor:", seller.get("sellerName"))
-                print("Precio:", price)
-                print("Precio anterior:", list_price)
-                print("Existencias publicadas:", quantity)
-                print("Disponible:", offer.get("IsAvailable"))
+                # Solo detectar productos con descuento real
+                if price <= 0 or list_price <= 0:
+                    continue
 
-    print("\nPRUEBA FINALIZADA")
+                if price >= list_price:
+                    continue
+
+                discount = ((list_price - price) / list_price) * 100
+
+                offers_found += 1
+
+                print("\n==============================")
+                print("OFERTA DETECTADA")
+                print("PRODUCTO:", product.get("productName"))
+                print("UPC/EAN:", ean)
+                print(f"PRECIO ANTERIOR: ${list_price:.2f}")
+                print(f"PRECIO ACTUAL: ${price:.2f}")
+                print(f"DESCUENTO: {discount:.1f}%")
+                print("VENDEDOR:", seller.get("sellerName"))
+                print("DISPONIBLE:", offer.get("IsAvailable"))
+                print("EXISTENCIAS PUBLICADAS:",
+                      offer.get("AvailableQuantity"))
+
+    print("\n==============================")
+    print("RESUMEN")
+    print("Productos revisados:", len(products))
+    print("Ofertas detectadas:", offers_found)
+    print("PRUEBA FINALIZADA")
+
 
 if __name__ == "__main__":
     main()
