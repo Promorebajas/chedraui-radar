@@ -28,7 +28,6 @@ def main():
 
     for product in products:
         for item in product.get("items", []):
-
             ean = item.get("ean", "No disponible")
 
             for seller in item.get("sellers", []):
@@ -37,7 +36,6 @@ def main():
                 price = offer.get("Price", 0)
                 list_price = offer.get("ListPrice", 0)
 
-                # Solo detectar productos con descuento real
                 if price <= 0 or list_price <= 0:
                     continue
 
@@ -49,21 +47,17 @@ def main():
                 offers_found += 1
 
                 print("\n==============================")
-                print("OFERTA DETECTADA")
+                print("🟢 OFERTA DETECTADA")
                 print("PRODUCTO:", product.get("productName"))
                 print("UPC/EAN:", ean)
                 print(f"PRECIO ANTERIOR: ${list_price:.2f}")
                 print(f"PRECIO ACTUAL: ${price:.2f}")
                 print(f"DESCUENTO: {discount:.1f}%")
                 print("VENDEDOR:", seller.get("sellerName"))
-                print("DISPONIBLE:", offer.get("IsAvailable"))
-                print("EXISTENCIAS PUBLICADAS:",
-                      offer.get("AvailableQuantity"))
 
     print("\n==============================")
-    print("RESUMEN")
-    print("Productos revisados:", len(products))
-    print("Ofertas detectadas:", offers_found)
+    print("PRODUCTOS REVISADOS:", len(products))
+    print("OFERTAS DETECTADAS:", offers_found)
     print("PRUEBA FINALIZADA")
 
 
